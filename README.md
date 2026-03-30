@@ -1,35 +1,33 @@
-# Credit Risk Analysis & Delinquency Prediction
+# Movie Sales Analysis Dashboard 🎬
 
 ## Project Overview
-This project focuses on predicting loan delinquency using historical borrower data. The primary objective was to build an interpretable classification model to identify high-risk individuals, helping financial institutions mitigate potential losses.
+This project provides a comprehensive analysis of the film industry's performance, focusing on revenue trends, genre popularity, and critical reception. Using **Power BI**, I transformed raw movie data into an interactive dashboard to help stakeholders identify high-performing genres and box-office drivers.
 
-## Key Challenges
-* **Class Imbalance:** The dataset is highly imbalanced, with only 14% of cases representing delinquent accounts.
-* **Model Interpretability:** In the credit industry, "Black Box" models are often avoided. I prioritized Logistic Regression to maintain transparency in decision-making.
+## Key Performance Indicators (KPIs)
+* **Total Revenue:** $72,338M+
+* **Total Movies Analyzed:** 1,000
+* **Average IMDb Rating:** 6.76
 
-## Tech Stack
-* **Language:** Python
-* **Libraries:** Pandas, NumPy, Seaborn, Matplotlib, Scikit-learn
-* **Models:** Logistic Regression, Random Forest Classifier
+## Interactive Features
+The dashboard consists of four specialized reporting pages:
+1.  **Home:** A high-level summary of global film metrics.
+2.  **Movie Trends:** Analysis of revenue and release volume over time.
+3.  **Genre Insights:** Deep dive into category performance (e.g., Adventure leading with $38.8B in revenue).
+4.  **Top Performers:** Identification of the highest-grossing films and top-rated directors.
 
-## Model Performance & Comparison
+## Technical Stack
+* **Data Visualization:** Power BI Desktop
+* **Data Cleaning:** Power Query (M Language)
+* **Analysis:** DAX (Data Analysis Expressions) for custom measures and KPIs.
 
-| Model | Accuracy | Recall (Class 1) | Observations |
-| :--- | :--- | :--- | :--- |
-| **Logistic Regression** | 45% | **0.36** | Best at identifying risk. Used `class_weight='balanced'` to catch 36% of delinquencies. |
-| **Random Forest** | 86% | **0.00** | Suffered from the "Accuracy Trap." It predicted "Safe" for everyone, failing to find any risk. |
+## Key Insights
+* **Genre Dominance:** Adventure and Action genres consistently drive the highest box-office returns, accounting for over 50% of total revenue in the dataset.
+* **Quality vs. Profit:** While high IMDb ratings correlate with steady performance, the highest-grossing films often rely more on genre-specific trends than critical scores.
+* **Seasonal Trends:** Identified specific windows during the year where movie releases see a significant spike in average revenue per film.
 
-### The "Accuracy Trap" Insight
-While the **Random Forest** showed a higher nominal accuracy (86%), it failed to identify a single delinquent account. The **Logistic Regression** (45% accuracy) was actually the more "useful" model for the business because it prioritized **Recall**, successfully flagging high-risk borrowers that the complex model missed.
-
-## Key Visualizations
-* **Correlation Heatmap:** Identified multi-collinearity between `credit_score` and `missed_payments`.
-* **Age Group Analysis:** Visualized total missed payments across demographics to identify high-risk segments.
-* **Confusion Matrix:** Used to diagnose the trade-off between False Positives and False Negatives.
-
-## Future Improvements
-1.  **SMOTE (Oversampling):** Implement Synthetic Minority Over-sampling Technique to better train models on delinquent cases.
-2.  **Gradient Boosting:** Explore XGBoost or LightGBM to capture non-linear relationships that Logistic Regression missed.
-3.  **Feature Engineering:** Create debt-to-income ratios and credit utilization tiers to improve linear separation.
+## How to View
+1. Download the `.pbix` file from this repository.
+2. Open using **Power BI Desktop**.
+3. Use the **Navigation Pane** on the left to switch between report pages.
 
 ---
